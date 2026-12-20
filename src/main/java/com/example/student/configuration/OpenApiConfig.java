@@ -8,10 +8,6 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Настройка Swagger: заголовок документации и кнопка "Authorize" для ввода JWT-токена.
- * Страница: http://localhost:8080/swagger-ui.html
- */
 @Configuration
 public class OpenApiConfig {
 
@@ -20,8 +16,7 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("Fun Student - REST API")
-                        .description("Учёт студентов и пользователей. Сначала выполните вход "
-                                + "(POST /api/v1/auth/login), скопируйте token и нажмите Authorize.")
+                        .description("Учёт студентов и пользователей")
                         .version("1.0.0"))
                 .addSecurityItem(new SecurityRequirement().addList("bearer"))
                 .components(new Components().addSecuritySchemes("bearer",
