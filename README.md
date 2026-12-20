@@ -9,14 +9,7 @@ docker compose down
 ### Вариант 2. Локально
 1. Создать базу `students_db` в PostgreSQL (логин/пароль postgres/postgres).
 2. `mvn spring-boot:run`
-
-
-## Учётные записи
-| Email | Пароль | Роль |
-|---|---|---|
-| superadmin@example.com | superAdmin | SUPER_ADMIN — управление пользователями |
-| admin@example.com | admin | ADMIN — добавление, изменение, удаление студентов |
-| teacher@example.com | teacher | TEACHER — только просмотр |
+   
 
 ## Миграции (Flyway)
 Таблицы создаются не Hibernate, а SQL-скриптами из `src/main/resources/db/migration`:
