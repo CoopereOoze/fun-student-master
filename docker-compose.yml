@@ -1,0 +1,36 @@
+# Запуск сервера и базы данных одной командой:  docker compose up --build
+# JavaFX-клиент (Java_Front-main) запускается как обычно и подключается к http://localhost:8080
+services:
+  db:
+    image: postgres:17
+    container_name: students-db
+    environment:
+      POSTGRES_DB: students_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"          # снаружи 5434, чтобы не мешать установленному PostgreSQL (5432)
+    volumes:
+      - students-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d students_db"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: .
+    container_name: students-backend
+    depends_on:
+      db:
+        condition: service_healthy   # сервер стартует только когда база готова
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/students_db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/app/logs     # журнал сервера виден в папке logs проекта
+
+volumes:
+  students-data:
