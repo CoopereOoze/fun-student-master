@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Логирование: вывод в консоль и в файл logs/student.log (новый файл каждый день, храним 14 дней) -->
 <configuration>
     <property name="PATTERN" value="%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"/>
 
@@ -22,7 +21,6 @@
         </encoder>
     </appender>
 
-    <!-- Наш код пишем подробно (INFO), библиотеки - только предупреждения и ошибки -->
     <logger name="com.example.student" level="INFO"/>
     <logger name="org.flywaydb" level="INFO"/>
     <logger name="org.springframework.boot.web" level="INFO"/>
