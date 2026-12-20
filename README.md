@@ -4,7 +4,7 @@ Spring Boot 4, Java 21, PostgreSQL, JWT. Клиент на JavaFX — в реп�
 
 ## Запуск
 
-### Вариант 1. Через Docker (ничего, кроме Docker Desktop, не нужно)
+### Вариант 1. Через Docker 
 ```bash
 docker compose up --build      # собрать и запустить сервер + базу
 docker compose down            # остановить (данные базы сохраняются)
