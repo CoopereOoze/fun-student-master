@@ -1,7 +1,3 @@
-# fun-student — REST API учёта студентов
-
-Spring Boot 4, Java 21, PostgreSQL, JWT. Клиент на JavaFX — в репозитории Java_Front-main.
-
 ## Запуск
 
 ### Вариант 1. Через Docker 
