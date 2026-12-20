@@ -11,10 +11,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.Set;
 
-/**
- * При запуске создаёт пользователей по умолчанию.
- * Студентов теперь добавляет миграция V2__insert_students.sql.
- */
 @Slf4j
 @Component
 @RequiredArgsConstructor
